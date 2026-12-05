@@ -1,0 +1,6 @@
+{
+  "name": "The Last Call",
+  "description": "An elegant, candle-lit Speakeasy bartending game and immersive teacher. Learn, mix, and master 100 of history's finest classic cocktails with interactive step-by-step guidance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

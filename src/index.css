@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, Cambria, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #0b0604;
+    color: #f3e7d2;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  a:focus-visible {
+    outline: 2px solid #e7c878;
+    outline-offset: 2px;
+  }
+}
+
+/* Custom mahogany & brass scrollbar */
+.speakeasy-scroll::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.speakeasy-scroll::-webkit-scrollbar-track {
+  background: rgba(12, 7, 4, 0.6);
+  border-radius: 999px;
+}
+
+.speakeasy-scroll::-webkit-scrollbar-thumb {
+  background: rgba(201, 162, 75, 0.35);
+  border-radius: 999px;
+  border: 1px solid rgba(12, 7, 4, 0.5);
+}
+
+.speakeasy-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(231, 200, 120, 0.65);
+}
+
+/* Tactile parchment ticket edge */
+.ticket-edge-top {
+  background-image: radial-gradient(circle at 7px 0, transparent 5px, #f6ebd5 5.5px);
+  background-size: 14px 8px;
+  background-repeat: repeat-x;
+}
+
+.ticket-edge-bottom {
+  background-image: radial-gradient(circle at 7px 8px, transparent 5px, #e8d5b3 5.5px);
+  background-size: 14px 8px;
+  background-repeat: repeat-x;
+}
+
+/* Subtle candlelight flicker & effervescence */
+@keyframes candleGlow {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.94;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes bubbleRise {
+  0% {
+    transform: translateY(0px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.75;
+  }
+  85% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(-28px);
+    opacity: 0;
+  }
+}
+
+@keyframes pourStream {
+  0% {
+    opacity: 0;
+    transform: translateY(-18px) scaleY(0.3);
+  }
+  20% {
+    opacity: 0.92;
+    transform: translateY(0px) scaleY(1);
+  }
+  75% {
+    opacity: 0.8;
+    transform: translateY(4px) scaleY(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(10px) scaleY(0.4);
+  }
+}
+
+@keyframes rippleExpand {
+  0% {
+    opacity: 0.85;
+    transform: scale(0.45);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+}
+
+.animate-candle {
+  animation: candleGlow 4.5s ease-in-out infinite;
+}
+
+.animate-bubble {
+  animation: bubbleRise 2.4s ease-in infinite;
+}
+
+.animate-pour {
+  animation: pourStream 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transform-origin: top center;
+}
+
+.animate-ripple {
+  animation: rippleExpand 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-candle,
+  .animate-bubble,
+  .animate-pour,
+  .animate-ripple {
+    animation: none;
+  }
+}
