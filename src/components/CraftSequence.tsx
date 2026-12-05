@@ -34,8 +34,8 @@ const INGREDIENT_LOOKUP = new Map<string, Ingredient>(
   INGREDIENTS.map((ing) => [ing.key, ing])
 );
 
-const ART_BACKBAR_WOOD = "/src/assets/images/backbar_shelving_wood_1796502386653.jpg";
-const ART_BAR_COUNTER = "/src/assets/images/mahogany_bar_counter_1796502387813.jpg";
+import ART_BACKBAR_WOOD from "../assets/images/backbar_shelving_wood_1796502386653.jpg";
+import ART_BAR_COUNTER from "../assets/images/mahogany_bar_counter_1796502387813.jpg";
 
 function methodDescription(method: string | null): { title: string; detail: string } {
   switch (method) {

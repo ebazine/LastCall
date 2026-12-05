@@ -27,10 +27,10 @@ import { playSound } from "./utils/audio";
 import { convertAmount, renderOrderMessage } from "./utils";
 
 // Generated painterly game illustrations
-const ART_TITLE_HERO = "/src/assets/images/speakeasy_title_hero_1796502384043.jpg";
-const ART_FRONT_SALOON = "/src/assets/images/saloon_front_backdrop_1796502385358.jpg";
-const ART_BACKBAR_WOOD = "/src/assets/images/backbar_shelving_wood_1796502386653.jpg";
-const ART_BAR_COUNTER = "/src/assets/images/mahogany_bar_counter_1796502387813.jpg";
+import ART_TITLE_HERO from "./assets/images/speakeasy_title_hero_1796502384043.jpg";
+import ART_FRONT_SALOON from "./assets/images/saloon_front_backdrop_1796502385358.jpg";
+import ART_BACKBAR_WOOD from "./assets/images/backbar_shelving_wood_1796502386653.jpg";
+import ART_BAR_COUNTER from "./assets/images/mahogany_bar_counter_1796502387813.jpg";
 
 // Constant arrays for randomized customer generation
 const SKIN = ["#f2c9a0", "#e3aa78", "#c98850", "#9c6638", "#7a4a26", "#5a3418", "#f7d7b5"];
