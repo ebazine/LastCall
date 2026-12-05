@@ -119,6 +119,87 @@
   }
 }
 
+@keyframes shakerVigorous {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-18deg);
+  }
+  20% {
+    transform: translate3d(-11px, -13px, 0) rotate(-28deg);
+  }
+  40% {
+    transform: translate3d(12px, 10px, 0) rotate(-6deg);
+  }
+  60% {
+    transform: translate3d(-10px, -12px, 0) rotate(-27deg);
+  }
+  80% {
+    transform: translate3d(10px, 9px, 0) rotate(-8deg);
+  }
+}
+
+@keyframes spoonOrbit {
+  0% {
+    transform: translate3d(-11px, 0px, 0) rotate(-5deg);
+  }
+  25% {
+    transform: translate3d(0px, -4px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(11px, 0px, 0) rotate(5deg);
+  }
+  75% {
+    transform: translate3d(0px, 4px, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(-11px, 0px, 0) rotate(-5deg);
+  }
+}
+
+@keyframes muddlePress {
+  0%, 100% {
+    transform: translate3d(0, -14px, 0) rotate(-6deg);
+  }
+  30% {
+    transform: translate3d(0, 8px, 0) rotate(4deg);
+  }
+  55% {
+    transform: translate3d(0, -8px, 0) rotate(-4deg);
+  }
+  80% {
+    transform: translate3d(0, 10px, 0) rotate(5deg);
+  }
+}
+
+@keyframes vortexSpin {
+  0% {
+    transform: rotate(0deg) scale(0.96);
+    opacity: 0.72;
+  }
+  50% {
+    transform: rotate(180deg) scale(1.04);
+    opacity: 0.95;
+  }
+  100% {
+    transform: rotate(360deg) scale(0.96);
+    opacity: 0.72;
+  }
+}
+
+@keyframes mistBurst {
+  0% {
+    opacity: 0;
+    transform: scale(0.55) translateY(6px);
+  }
+  35% {
+    opacity: 0.85;
+    transform: scale(1) translateY(0px);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.32) translateY(-10px);
+  }
+}
+
 .animate-candle {
   animation: candleGlow 4.5s ease-in-out infinite;
 }
@@ -138,11 +219,37 @@
   transform-origin: center;
 }
 
+.animate-shaker {
+  animation: shakerVigorous 0.34s ease-in-out infinite;
+}
+
+.animate-spoon-orbit {
+  animation: spoonOrbit 0.56s ease-in-out infinite;
+}
+
+.animate-muddle {
+  animation: muddlePress 0.62s ease-in-out infinite;
+}
+
+.animate-vortex {
+  animation: vortexSpin 0.48s linear infinite;
+  transform-origin: center;
+}
+
+.animate-mist {
+  animation: mistBurst 0.68s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-candle,
   .animate-bubble,
   .animate-pour,
-  .animate-ripple {
+  .animate-ripple,
+  .animate-shaker,
+  .animate-spoon-orbit,
+  .animate-muddle,
+  .animate-vortex,
+  .animate-mist {
     animation: none;
   }
 }

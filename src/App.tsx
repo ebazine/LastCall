@@ -22,6 +22,7 @@ import GlassVisual from "./components/GlassVisual";
 import PatronVisual, { PatronMood } from "./components/PatronVisual";
 import RecipeBookModal from "./components/RecipeBookModal";
 import TasteExplorer from "./components/TasteExplorer";
+import CraftSequence from "./components/CraftSequence";
 import { playSound } from "./utils/audio";
 import { convertAmount, renderOrderMessage } from "./utils";
 
@@ -250,7 +251,10 @@ const SceneBackdrop: React.FC<{
 };
 
 export default function App() {
-  const [screen, setScreen] = useState<"title" | "front" | "back" | "result" | "discover">("title");
+  const [screen, setScreen] = useState<
+    "title" | "front" | "back" | "crafting" | "result" | "discover"
+  >("title");
+  const [isReplayingCraft, setIsReplayingCraft] = useState(false);
 
   // Shift configuration & live metrics
   const [mode, setMode] = useState<"learn" | "service">("service");
@@ -557,18 +561,29 @@ export default function App() {
   };
 
   const handleServeDrink = () => {
-    playSound.shaker();
     const outcome = evaluateBuild();
     setRoundOutcome(outcome);
-
-    if (outcome.stars >= 2) {
-      setTimeout(() => playSound.success(), 360);
-    } else {
-      setTimeout(() => playSound.miss(), 360);
-    }
-
     updateLifetimeStats(outcome.totalScore, outcome.stars);
+    setIsReplayingCraft(false);
+    setScreen("crafting");
+  };
+
+  const handleCraftComplete = () => {
+    if (!isReplayingCraft && roundOutcome) {
+      if (roundOutcome.stars >= 2) {
+        setTimeout(() => playSound.success(), 180);
+      } else {
+        setTimeout(() => playSound.miss(), 180);
+      }
+    }
+    setIsReplayingCraft(false);
     setScreen("result");
+  };
+
+  const handleReplayCraft = () => {
+    playSound.clink();
+    setIsReplayingCraft(true);
+    setScreen("crafting");
   };
 
   const visibleIngredients = INGREDIENTS.filter((item) => {
@@ -1504,6 +1519,27 @@ export default function App() {
           )}
 
           {/* ================================================================ */}
+          {/* SCREEN 3B: LIVE COCKTAIL PREPARATION VISUALIZATION               */}
+          {/* ================================================================ */}
+          {screen === "crafting" && customer && cocktail && (
+            <motion.div
+              key="crafting"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <CraftSequence
+                cocktail={cocktail}
+                customer={customer}
+                build={build}
+                unit={unit}
+                onComplete={handleCraftComplete}
+              />
+            </motion.div>
+          )}
+
+          {/* ================================================================ */}
           {/* SCREEN 4: SERVICE TASTING RESULT & BREAKDOWN                     */}
           {/* ================================================================ */}
           {screen === "result" && customer && cocktail && roundOutcome && (
@@ -1568,6 +1604,14 @@ export default function App() {
                         — {customer.name}
                       </footer>
                     </blockquote>
+
+                    <button
+                      onClick={handleReplayCraft}
+                      className="mt-4 inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#d8c8b0] hover:text-[#f8ecd4] bg-[#160d08]/85 hover:bg-[#23150c] border border-[#c9a24b]/25 hover:border-[#c9a24b]/60 rounded-lg transition-colors cursor-pointer whitespace-nowrap"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5 text-[#c9a24b]" />
+                      <span>Replay Preparation</span>
+                    </button>
                   </div>
                 </div>
 
